@@ -91,6 +91,10 @@ vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float)
 vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end)
 vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end)
 vim.keymap.set('n', '<leader>pd', vim.diagnostic.setqflist)
+vim.keymap.set("n", "<leader>td", function()
+  local on = vim.diagnostic.is_enabled({ bufnr = 0 })
+  vim.diagnostic.enable(not on, { bufnr = 0 })
+end, { desc = "Toggle diagnostics (buffer)" })
 
 -- LSP keymaps (only after server attaches)
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -101,6 +105,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local opts = { buffer = event.buf }
         vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
         vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
+        -- Call hierarchy tree (lspsaga, see config/callhierarchy.lua)
+        vim.keymap.set('n', '<leader>ci', '<cmd>Lspsaga incoming_calls<CR>', opts)
+        vim.keymap.set('n', '<leader>co', '<cmd>Lspsaga outgoing_calls<CR>', opts)
         vim.keymap.set('n', '<leader>wa', vim.lsp.buf.add_workspace_folder, opts)
         vim.keymap.set('n', '<leader>wr', vim.lsp.buf.remove_workspace_folder, opts)
         vim.keymap.set('n', '<leader>wl', function()

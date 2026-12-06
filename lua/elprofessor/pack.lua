@@ -26,10 +26,12 @@ vim.pack.add({
     'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim',
     'https://github.com/stevearc/conform.nvim',
     'https://github.com/folke/lazydev.nvim',
+    'https://github.com/nvimdev/lspsaga.nvim',
 
     -- Treesitter
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },
+    'https://github.com/nvim-treesitter/nvim-treesitter-context',
     'https://github.com/rush-rs/tree-sitter-asm',
 
     -- DAP (Debugging)
@@ -42,6 +44,7 @@ vim.pack.add({
 
     -- Git
     'https://github.com/tpope/vim-fugitive',
+    'https://github.com/rbong/vim-flog',
 
     -- Editing
     'https://github.com/tpope/vim-surround',

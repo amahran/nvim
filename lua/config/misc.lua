@@ -11,6 +11,12 @@ vim.keymap.set('n', '<leader>u', '<cmd>Undotree<cr>')
 
 -- vim-fugitive
 vim.keymap.set('n', '<leader>gs', '<cmd>Git<cr>')
+-- Always split diffs side by side; otherwise fugitive goes horizontal when the window is narrow
+vim.opt.diffopt:append('vertical')
+
+-- vim-flog: git log graph with branches and tags (uses fugitive)
+vim.keymap.set('n', '<leader>gl', '<cmd>Flog -all<cr>', { desc = 'Git log graph (all refs)' })
+vim.keymap.set('n', '<leader>gL', '<cmd>Flog -path=%<cr>', { desc = 'Git log graph (current file)' })
 
 -- vim-suda: works out of the box
 

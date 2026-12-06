@@ -57,3 +57,24 @@ vim.keymap.set({ 'x', 'o' }, 'af', function() ts_select.select_textobject('@func
 vim.keymap.set({ 'x', 'o' }, 'if', function() ts_select.select_textobject('@function.inner', 'textobjects') end)
 vim.keymap.set({ 'x', 'o' }, 'ac', function() ts_select.select_textobject('@class.outer', 'textobjects') end)
 vim.keymap.set({ 'x', 'o' }, 'ic', function() ts_select.select_textobject('@class.inner', 'textobjects') end)
+
+-- Jump between function starts (jumps are added to the jumplist, so <C-o> goes back)
+local ts_move = require('nvim-treesitter-textobjects.move')
+vim.keymap.set({ 'n', 'x', 'o' }, ']f', function() ts_move.goto_next_start('@function.outer', 'textobjects') end, { desc = 'Next function start' })
+vim.keymap.set({ 'n', 'x', 'o' }, '[f', function() ts_move.goto_previous_start('@function.outer', 'textobjects') end, { desc = 'Previous function start' })
+
+-- nvim-treesitter-context: sticky header showing the enclosing function/class
+require('treesitter-context').setup({
+    max_lines = 1,          -- cap the header height (0 = no limit)
+    multiline_threshold = 1, -- collapse multi-line signatures to one line each
+    trim_scope = 'inner',   -- drop inner scopes (loops/ifs) first so the function name stays
+    mode = 'cursor',        -- context follows the cursor ('topline' follows the window top)
+})
+
+-- Jump up to the start of the current context; [c keeps its diff meaning in diff mode
+vim.keymap.set('n', '[c', function()
+    if vim.wo.diff then return '[c' end
+    vim.schedule(function() require('treesitter-context').go_to_context(vim.v.count1) end)
+    return '<Ignore>'
+end, { expr = true, desc = 'Jump to treesitter context' })
+vim.keymap.set('n', '<leader>tc', '<cmd>TSContext toggle<cr>', { desc = 'Toggle treesitter context' })

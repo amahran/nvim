@@ -47,7 +47,7 @@ local options = {
     -- not sure if this of any help bacause the swapfile is disabled
     -- however undotree might be used for this purpose instead of swap
 
-    colorcolumn = "80",
+    colorcolumn = "120",
 
     -- (de)activate by :set (no)list to show white space characters
     listchars = "tab:→ ,trail:·,space:·,eol:↲",
@@ -64,6 +64,7 @@ local options = {
         " %f",                                           -- file path
         " %m%r",                                         -- modified / readonly flags
         "%=",                                            -- switch to right side
+        " %{FugitiveStatusline()}",
         " %{&fileencoding!=''?&fileencoding:&encoding}", -- encoding, falls back to utf-8
         "%{&bomb?'[BOM]':''}",                           -- show BOM if present
         " [%{&fileformat}]",                             -- unix / dos / mac
@@ -91,9 +92,9 @@ vim.g.netrw_winsize = 25
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "c", "cpp", "h" },
     callback = function()
-        vim.bo.shiftwidth = 2
-        vim.bo.tabstop = 2
-        vim.bo.softtabstop = 2
+        vim.bo.shiftwidth = 3
+        vim.bo.tabstop = 3
+        vim.bo.softtabstop = 3
         vim.bo.expandtab = true
     end,
 })
