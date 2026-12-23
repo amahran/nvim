@@ -52,7 +52,6 @@ vim.pack.add({
 
     -- Utilities
     'https://github.com/lambdalisue/vim-suda',
-    'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 })
 
 -- Handle post-install/update hooks
